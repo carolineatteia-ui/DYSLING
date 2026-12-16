@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="manifest" href="manifest-pro.json"/>
+<meta name="theme-color" content="#1B2A4A"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<title>DysLing Pro — L'anglais professionnel en sons français</title>
+<style>
+:root{--bg:#F4F6F9;--paper:#FFFFFF;--text:#1B2A4A;--accent:#2E7D8C;--warm:#E8943A;--line:#D5DCE6;--soft:#EAF3F5}
+body.cream{--bg:#FDF6E3;--paper:#FFFBF0;--text:#3D2B1F;--accent:#B5651D;--warm:#C9793B;--line:#E8D9B8;--soft:#F7EAD0}
+body.dark{--bg:#161B2B;--paper:#222A40;--text:#EDEAE0;--accent:#5FC3D3;--warm:#F0A500;--line:#39445F;--soft:#1C2338}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Verdana,Arial,sans-serif;line-height:1.5;min-height:100vh}
+header{background:var(--text);color:#fff;padding:18px 20px}
+body.dark header{background:#0E1220}
+header h1{font-size:22px;letter-spacing:.02em}
+header h1 span{color:var(--warm)}
+header p{font-size:13px;opacity:.8;margin-top:2px}
+nav{display:flex;gap:4px;flex-wrap:wrap;padding:10px 16px 0;border-bottom:2px solid var(--line);background:var(--paper)}
+nav button{border:none;background:transparent;color:var(--text);opacity:.65;padding:10px 14px;font:inherit;font-size:14px;cursor:pointer;border-radius:8px 8px 0 0}
+nav button.on{opacity:1;font-weight:700;background:var(--bg);color:var(--accent);border-bottom:3px solid var(--accent)}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 70px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font-size:18px;color:var(--accent);margin-bottom:6px}
+h3{font-size:15px;color:var(--accent);margin-bottom:8px}
+.muted{opacity:.7;font-size:13px}
+label.lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--accent);margin:0 0 6px;text-transform:uppercase}
+textarea,input[type=text],select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--text);font:inherit;font-size:14px}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--accent)}
+textarea{min-height:150px;resize:vertical}
+.read{font-size:var(--fs,20px);line-height:var(--lh,1.8);letter-spacing:var(--ls,.05em);word-spacing:var(--ws,.1em)}
+button.b{padding:10px 20px;border-radius:30px;border:none;background:var(--accent);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+button.b.s{background:transparent;border:2px solid var(--accent);color:var(--accent);padding:8px 16px;font-weight:600}
+button.b.sm{padding:5px 12px;font-size:12px}
+button.b:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.w{cursor:pointer;border-radius:4px;padding:0 1px}
+.w:hover{background:var(--soft)}
+.w.cur{background:var(--warm);color:#fff}
+.pair{display:inline-flex;flex-direction:column;align-items:center;margin:0 4px 6px;vertical-align:top}
+.pair small{font-size:.55em;opacity:.6;letter-spacing:0;font-family:Arial,sans-serif}
+.bad{color:#C0392B;text-decoration:underline wavy #C0392B;text-underline-offset:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);padding:5px 10px;border-radius:10px;font-size:13px;margin:0 6px 6px 0}
+.chip.ok{border-color:#2E7D52aa}
+.chip.unk{border-color:var(--warm)}
+.chip button{border:1px solid var(--accent);background:var(--paper);color:var(--accent);border-radius:6px;padding:1px 8px;font:inherit;font-size:12px;cursor:pointer}
+.chip button.sel{background:var(--accent);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.pack{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.pack:last-child{border:none}
+.pack input{margin-top:4px;width:18px;height:18px}
+.tag{font-size:11px;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:1px 9px;margin-left:6px;opacity:.85}
+.hide{display:none}
+.bar{display:flex;gap:14px;flex-wrap:wrap}
+.bar>div{flex:1;min-width:160px}
+input[type=range]{width:100%}
+.modal{position:fixed;inset:0;background:#0008;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal>div{background:var(--paper);max-width:560px;width:100%;border-radius:16px;padding:26px;max-height:90vh;overflow:auto}
+ul.l{margin:6px 0 6px 20px;font-size:13px}
+ul.l li{margin:3px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Dys<span>Ling</span> Pro</h1>
+  <p>L'anglais professionnel en sons français — pour les adultes dyslexiques</p>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<!-- TRANSFORMER -->
+<section id="t-transform">
+  <div class="grid2">
+    <div>
+      <label class="lbl" for="inp">Texte anglais</label>
+      <textarea id="inp"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="b" id="bTransform">Transformer</button>
+        <button class="b s" id="bSample">Exemple professionnel</button>
+        <button class="b s" id="bClear">Effacer</button>
+      </div>
+    </div>
+    <div>
+      <label class="lbl">Version phonétique (sons français)</label>
+      <div class="panel read" id="out" style="min-height:150px"></div>
+      <div class="row">
+        <label class="muted"><input type="checkbox" id="showOrig"/> Afficher l'anglais au-dessus de chaque mot</label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="b s" id="bReadPhon">Écouter en sons français</button>
+        <button class="b s" id="bReadEn">Écouter en anglais</button>
+        <button class="b s" id="bStop">Stop</button>
+      </div>
+      <p class="muted" style="margin-top:8px">Cliquez sur un mot pour l'entendre. La phonétique est une aide de transition : écoutez aussi la version anglaise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ATELIER -->
+<section id="t-writing" class="hide">
+  <div class="panel">
+    <h2>Atelier d'écriture</h2>
+    <p class="muted">Écrivez les mots anglais <b>comme vous les entendez en français</b>. DysLing retrouve le mot anglais à partir de ses règles et de ses dictionnaires (de base, métier et personnels). Quand il hésite, il propose plusieurs possibilités. Tout se passe dans votre navigateur, sans internet.</p>
+  </div>
+  <div class="grid2">
+    <div>
+      <label class="lbl" for="wr">Votre texte (écrit comme on l'entend)</label>
+      <textarea id="wr" placeholder="Exemples :&#10;• ze meeting iz at tou o'klok&#10;• aï ouil sènd ze invoïs tomorrow&#10;• plis konfeurm ze délivéri"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="b" id="bCorrect">Corriger mon texte</button>
+        <button class="b s" id="bWrClear">Effacer</button>
+      </div>
+    </div>
+    <div id="wrOut"></div>
+  </div>
+</section>
+
+<!-- BIBLIOTHEQUE -->
+<section id="t-library" class="hide">
+  <div class="row" style="margin-bottom:12px">
+    <button class="b sm" data-lib="packs">Dictionnaires métier</button>
+    <button class="b sm s" data-lib="mine">Mes mots</button>
+    <button class="b sm s" data-lib="rules">Règles phonétiques</button>
+    <button class="b sm s" data-lib="share">Exporter / Importer</button>
+  </div>
+  <div id="lib-packs"></div>
+  <div id="lib-mine" class="hide"></div>
+  <div id="lib-rules" class="hide"></div>
+  <div id="lib-share" class="hide"></div>
+</section>
+
+<!-- REGLAGES -->
+<section id="t-settings" class="hide">
+  <div class="panel">
+    <h2>Confort de lecture</h2>
+    <div class="bar" style="margin-top:10px">
+      <div><label class="lbl">Taille du texte <span id="vFs"></span></label><input type="range" id="fs" min="14" max="36" step="1"/></div>
+      <div><label class="lbl">Interligne <span id="vLh"></span></label><input type="range" id="lh" min="1.2" max="2.6" step="0.1"/></div>
+      <div><label class="lbl">Espacement lettres <span id="vLs"></span></label><input type="range" id="ls" min="0" max="0.2" step="0.01"/></div>
+      <div><label class="lbl">Espacement mots <span id="vWs"></span></label><input type="range" id="ws" min="0" max="0.6" step="0.05"/></div>
+    </div>
+    <div class="bar" style="margin-top:14px">
+      <div><label class="lbl">Police</label>
+        <select id="font"><option value="Verdana, sans-serif">Verdana</option><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="'Courier New', monospace">Courier</option></select></div>
+      <div><label class="lbl">Thème</label>
+        <select id="theme"><option value="">Clair</option><option value="cream">Crème</option><option value="dark">Sombre</option></select></div>
+    </div>
+    <div class="panel read" style="margin-top:14px">Aperçu : The meeting is at two o'clock.</div>
+  </div>
+  <div class="panel">
+    <h2>Voix de lecture</h2>
+    <div class="bar" style="margin-top:8px">
+      <div><label class="lbl">Voix française (sons français)</label><select id="vFr"></select></div>
+      <div><label class="lbl">Voix anglaise (anglais original)</label><select id="vEn"></select></div>
+      <div><label class="lbl">Vitesse <span id="vRate"></span></label><input type="range" id="rate" min="0.5" max="1.3" step="0.05"/></div>
+    </div>
+    <p class="muted" style="margin-top:8px">Les voix disponibles dépendent de votre appareil. Si aucune voix anglaise n'apparaît, installez-en une dans les réglages de langue du système.</p>
+  </div>
+</section>
+
+<!-- CONFIDENTIALITE -->
+<section id="t-privacy" class="hide">
+  <div class="panel">
+    <h2>Confidentialité et protection des données</h2>
+    <ul class="l">
+      <li>Aucune donnée personnelle n'est collectée, aucun compte n'est demandé, aucun cookie de suivi n'est utilisé.</li>
+      <li>Les textes saisis restent dans votre navigateur ; ils ne sont envoyés à aucun serveur et aucune intelligence artificielle externe n'est utilisée.</li>
+      <li>Seuls vos réglages, vos mots personnels et le choix de vos dictionnaires sont mémorisés sur votre appareil (stockage local du navigateur). Vous pouvez les effacer à tout moment ci-dessous.</li>
+      <li>La lecture à voix haute utilise les voix de votre appareil.</li>
+    </ul>
+    <p class="muted" style="margin-top:10px"><b>Conseil aux entreprises :</b> l'outil ne sait pas qui l'utilise, ce qui évite de consigner une information de santé liée à une personne. N'enregistrez pas dans « Mes mots » de données nominatives ou confidentielles.</p>
+    <div class="row" style="margin-top:14px"><button class="b s" id="bWipe">Effacer toutes mes données locales</button></div>
+  </div>
+  <div class="panel">
+    <h2>À propos</h2>
+    <p class="muted">DysLing Pro est une aide à la lecture et à l'écriture de l'anglais, conçue pour les adultes dyslexiques francophones. Les dictionnaires métier sont une base de départ à relire et à compléter selon votre secteur. La phonétique en sons français est une approximation pédagogique, pas une transcription phonétique officielle.</p>
+  </div>
+</section>
+</main>
+
+<script>
+"use strict";
+/* ============ DONNÉES ============ */
+var BASE_DICT = {
+  "the":"ze","a":"e","an":"eun","i":"aï","he":"hi","she":"chi","we":"oui","be":"bi","me":"mi",
+  "my":"maï","his":"hiz","her":"heur","our":"aour","their":"dèr","it":"it","its":"its",
+  "they":"dé","them":"dem","us":"euss","are":"ar","were":"oueur","have":"hav","has":"haz",
+  "give":"guiv","live":"liv","love":"leuv","come":"keum","some":"seum","done":"deun",
+  "gone":"gon","none":"neun","one":"ouane","once":"ouance","where":"ouère","there":"dèr",
+  "here":"hière","through":"srou","though":"doo","although":"olsdoo","thought":"sote",
+  "bought":"bote","brought":"brote","fought":"fote","sought":"sote","enough":"inouf",
+  "rough":"reuf","tough":"teuf","shine":"chaïne","shone":"chone","learning":"leurning",
+  "learn":"leurn","english":"inglish","accessible":"accessibeul","everyone":"èvri ouane",
+  "everything":"èvri sing","every":"èvri","people":"piipeul","should":"choud",
+  "would":"woud","could":"koud","said":"sed","says":"sez","about":"eubaout",
+  "because":"bikoz","bright":"braït","night":"naït","light":"laït","right":"raït",
+  "might":"maït","fight":"faït","sight":"saït","fun":"feun","sky":"skaï","by":"baï",
+  "for":"for","cloud":"klaoud","clouds":"klaoudz","star":"star","stars":"starz",
+  "friend":"frend","friends":"frendz","again":"eguen",
+  "and":"and","to":"tou","of":"ov","is":"iz","in":"in","on":"on","at":"at","you":"iou","your":"ior",
+  "with":"ouiz","will":"ouil","can":"kan","do":"dou","does":"deuz","not":"not","this":"zis",
+  "that":"zat","what":"ouot","when":"ouèn","which":"ouitch","who":"hou","how":"haou",
+  "hello":"hélo","dear":"dière","best":"bèst","kind":"kaïnd","yes":"yès","no":"no","please":"pliiz",
+  "thank":"sank","thanks":"sanks","two":"tou","o'clock":"oklok","today":"toudé","tomorrow":"tomoro",
+  "send":"sènd","find":"faïnd","write":"raït","read":"riid","need":"niid","want":"ouont","make":"méke","take":"téke","get":"guet","go":"go","see":"sii","know":"no","think":"sink","help":"hèlp","use":"iouz","before":"bifor","after":"afteur","very":"vèri","also":"olso","all":"ol","but":"beut","if":"if","am":"am","was":"ouoz","been":"bin","up":"eup","out":"aout","more":"mor","need":"niid","week":"ouiik","month":"meunz","year":"yière","time":"taïm","work":"oueurk","new":"niou","from":"from"
+};
+
+var PACKS = [
+ {id:"general", name:"Communication professionnelle", desc:"E-mails, réunions, politesses, agenda", on:true, words:{
+  "meeting":"miiting","email":"ii-mél","schedule":"skédjoul","deadline":"dèdlaïne","report":"ripor",
+  "project":"prodjèkt","team":"tiim","manager":"manadjeur","regards":"rigardz","attached":"atatcht",
+  "sorry":"sori","question":"kouèstchioun","answer":"anseur","agenda":"adjenda","call":"kol",
+  "office":"ofice","colleague":"koliig","department":"dipartment","presentation":"prézentéchioun",
+  "target":"targuet","urgent":"eurdjent","available":"avéilabeul","confirm":"konfeurm","feedback":"fiidbak",
+  "follow":"folo","training":"tréning","reply":"riplaï","request":"rikouèst","update":"eupdéte",
+  "priority":"praïoriti","reminder":"rimaïndeur","message":"mèssidj","document":"dokioument",
+  "sincerely":"sinsièrli","assistance":"assistance","apologise":"apolodjaïz"}},
+ {id:"hr", name:"Ressources humaines et paie", desc:"Contrat, salaire, congés, recrutement", on:false, words:{
+  "salary":"saleri","payslip":"péyslip","employee":"èmploïii","employer":"èmploïeur","leave":"liiv",
+  "holiday":"holidé","sick":"sik","overtime":"ovèrtaïm","bonus":"bonuss","resignation":"rézignéchioun",
+  "dismissal":"dismiceul","hiring":"haïring","recruitment":"rikroutment","probation":"probéchioun",
+  "notice":"nôtiss","hours":"aourz","full-time":"foul taïm","part-time":"part taïm","gross":"grôss",
+  "net":"nèt","tax":"taks","pension":"pènchioun","insurance":"inchourance","benefits":"bénéfits",
+  "union":"iounieune","wage":"ouèdj","timesheet":"taïmchiit","onboarding":"onbording","review":"riviou",
+  "job":"djob","interview":"interviou","candidate":"kandidéte","vacancy":"vékansi","maternity":"matèrniti",
+  "payroll":"péyrol","allowance":"alaouance","seniority":"siniorité","termination":"teurminéchioun"}},
+ {id:"legal", name:"Juridique et contrats", desc:"Clauses, litiges, confidentialité", on:false, words:{
+  "law":"lo","court":"kort","judge":"djeudj","lawyer":"loyeur","clause":"kloz","liability":"laïabiliti",
+  "damages":"damidjiz","breach":"briitch","confidential":"konfidenchal","party":"parti","terms":"teurmz",
+  "conditions":"kondichiounz","obligation":"obligéchioun","witness":"ouitness","evidence":"évidence",
+  "claim":"kléme","dispute":"dispiout","settlement":"sételment","jurisdiction":"djurisdikchioun",
+  "amendment":"amendment","warranty":"ouaranti","consent":"konsent","agreement":"agriment",
+  "contract":"kontrakt","sign":"saïne","signature":"signitcheur","intellectual":"intèlèktchoual",
+  "property":"propeurti","protection":"protèkchioun","data":"déta","compliance":"kompliance",
+  "regulation":"règuiouléchioun","void":"voïd","binding":"baïnding","governing":"gaveurning"}},
+ {id:"finance", name:"Commerce et finance", desc:"Ventes, factures, comptes, livraison", on:false, words:{
+  "sales":"séls","profit":"profit","loss":"los","revenue":"révéniou","cost":"kost","quote":"kouôte",
+  "discount":"diskaount","delivery":"délivéri","supplier":"seplaïeur","stock":"stok","market":"markèt",
+  "margin":"mardjine","account":"akaount","balance":"balance","cash":"kach","loan":"lone","interest":"intrèst",
+  "receipt":"riciit","refund":"rifeund","shipping":"chiping","warehouse":"ouèrhaous","wholesale":"holséle",
+  "retail":"riitéle","increase":"inkriiss","decrease":"dikriiss","forecast":"forkast","quarter":"kouorteur",
+  "invoice":"invoïss","payment":"péyment","price":"praïss","offer":"ofeur","order":"ordeur",
+  "customer":"keustomeur","client":"klaïent","company":"keumpeni","budget":"beudjet","bank":"bank",
+  "transfer":"transfeur","amount":"amaount","due":"diou","paid":"péde","unpaid":"eunpéde"}},
+ {id:"it", name:"Informatique et bureautique", desc:"Ordinateur, mots de passe, logiciels", on:false, words:{
+  "computer":"kompiouteur","password":"passoeurd","file":"faïl","folder":"foldeur","screen":"skriine",
+  "keyboard":"kiibord","mouse":"maouss","software":"softouère","download":"daounlod","upload":"eupload",
+  "link":"link","website":"ouèbsaït","network":"nètoeurk","security":"sikiouriti","backup":"bakeup",
+  "server":"seurveur","browser":"braouzeur","login":"loguine","username":"iouzeurnéme","settings":"sétingz",
+  "click":"klik","attachment":"atatchment","spreadsheet":"sprèdchiit","install":"instol","error":"èreur",
+  "internet":"internèt","printer":"printeur","phone":"fone","mobile":"mobaïl","app":"ap","save":"séve"}},
+ {id:"travel", name:"Voyages d'affaires", desc:"Transport, hôtel, réservations", on:false, words:{
+  "flight":"flaït","ticket":"tikèt","hotel":"hotèl","reservation":"rézervéchioun","airport":"èrport",
+  "passport":"passport","luggage":"leudjidj","taxi":"taksi","train":"tréne","arrival":"araïval",
+  "departure":"dipartcheur","boarding":"bording","visa":"viiza","customs":"keustomz","gate":"guéte",
+  "delay":"diléé","cancelled":"kanseld","booking":"bouking","single":"singuel","return":"riteurn",
+  "check-in":"tchèk-in","check-out":"tchèk-aout","room":"roum","breakfast":"brèkfast"}}
+];
+
+var DEFAULT_RULES = [
+ {id:"tch",g:"tch",p:"tch",ex:"watch → wotch",cat:"Consonnes",on:true},
+ {id:"dge",g:"dge",p:"dj",ex:"bridge → bridj",cat:"Consonnes",on:true},
+ {id:"sh",g:"sh",p:"ch",ex:"she → chi",cat:"Consonnes",on:true},
+ {id:"ch",g:"ch",p:"tch",ex:"chair → tchair",cat:"Consonnes",on:true},
+ {id:"th",g:"th",p:"s",ex:"thought → sote",cat:"Consonnes",on:true},
+ {id:"ph",g:"ph",p:"f",ex:"phone → fone",cat:"Consonnes",on:true},
+ {id:"wh",g:"wh",p:"ou",ex:"where → ouère",cat:"Consonnes",on:true},
+ {id:"ck",g:"ck",p:"k",ex:"back → bak",cat:"Consonnes",on:true},
+ {id:"ng",g:"ng",p:"ng",ex:"sing → sing",cat:"Consonnes",on:true},
+ {id:"gh",g:"gh",p:"",ex:"light → laït",cat:"Consonnes",on:true},
+ {id:"wr",g:"wr",p:"r",ex:"write → raït",cat:"Consonnes",on:true},
+ {id:"kn",g:"kn",p:"n",ex:"know → no",cat:"Consonnes",on:true},
+ {id:"ough",g:"ough",p:"ote",ex:"thought → sote",cat:"Voyelles",on:true},
+ {id:"igh",g:"igh",p:"aï",ex:"night → naït",cat:"Voyelles",on:true},
+ {id:"oo",g:"oo",p:"ou",ex:"moon → moun",cat:"Voyelles",on:true},
+ {id:"ee",g:"ee",p:"ii",ex:"see → sii",cat:"Voyelles",on:true},
+ {id:"ea",g:"ea",p:"ii",ex:"read → riid",cat:"Voyelles",on:true},
+ {id:"ay",g:"ay",p:"é",ex:"day → dé",cat:"Voyelles",on:true},
+ {id:"ai",g:"ai",p:"é",ex:"rain → rén",cat:"Voyelles",on:true},
+ {id:"oa",g:"oa",p:"o",ex:"boat → bot",cat:"Voyelles",on:true},
+ {id:"ow",g:"ow",p:"o",ex:"know → no",cat:"Voyelles",on:true},
+ {id:"ou",g:"ou",p:"aou",ex:"out → aout",cat:"Voyelles",on:true},
+ {id:"oi",g:"oi",p:"oï",ex:"oil → oïl",cat:"Voyelles",on:true},
+ {id:"oy",g:"oy",p:"oï",ex:"toy → toï",cat:"Voyelles",on:true},
+ {id:"ie",g:"ie",p:"aï",ex:"tie → taï",cat:"Voyelles",on:true},
+ {id:"ue",g:"ue",p:"iou",ex:"blue → bliou",cat:"Voyelles",on:true},
+ {id:"ew",g:"ew",p:"iou",ex:"new → niou",cat:"Voyelles",on:true},
+ {id:"er",g:"er",p:"eur",ex:"her → heur",cat:"Voyelles",on:true},
+ {id:"ir",g:"ir",p:"eur",ex:"bird → beurde",cat:"Voyelles",on:true},
+ {id:"ur",g:"ur",p:"eur",ex:"turn → teurn",cat:"Voyelles",on:true},
+ {id:"ar",g:"ar",p:"ar",ex:"car → kar",cat:"Voyelles",on:true},
+ {id:"or",g:"or",p:"or",ex:"for → for",cat:"Voyelles",on:true},
+ {id:"tion",g:"tion",p:"chioun",ex:"action → akchioun",cat:"Voyelles",on:true},
+ {id:"mb",g:"mb",p:"m",ex:"lamb → lam",cat:"Muettes",on:true}
+];
+
+var SAMPLE = "Dear Mr Smith, I am writing to confirm the meeting on Tuesday. Please find the contract and the invoice attached. The payment is due before the deadline.";
+
+/* ============ ÉTAT ============ */
+function load(k, d){ try{ var s=localStorage.getItem(k); return s?JSON.parse(s):d; }catch(e){ return d; } }
+function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+var S = {
+  tab:"transform", lib:"packs",
+  rules: load("dslp_rules", DEFAULT_RULES),
+  packsOn: load("dslp_packs", (function(){var o={};PACKS.forEach(function(p){o[p.id]=p.on;});return o;})()),
+  mine: load("dslp_mine", {}),
+  prefs: load("dslp_prefs", {fs:20,lh:1.8,ls:0.05,ws:0.1,font:"Verdana, sans-serif",theme:"",rate:0.85,vFr:"",vEn:""}),
+  phon:"", corr:null, voices:[], cur:-1
+};
+
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function $(id){ return document.getElementById(id); }
+
+function mergedDict(){
+  var d = {}, k;
+  for(k in BASE_DICT) d[k]=BASE_DICT[k];
+  PACKS.forEach(function(p){ if(S.packsOn[p.id]) for(var w in p.words) d[w]=p.words[w]; });
+  for(k in S.mine) d[k.toLowerCase()] = S.mine[k];
+  return d;
+}
+
+/* ============ MOTEUR : anglais → sons français ============ */
+function transformWord(word, rules, dict){
+  var lower = word.toLowerCase();
+  var isCap = /^[A-Z]/.test(word), isAll = word===word.toUpperCase() && word.length>1;
+  function fmt(r){ if(!r) return r; if(isAll) return r.toUpperCase(); if(isCap) return r.charAt(0).toUpperCase()+r.slice(1); return r; }
+  if(Object.prototype.hasOwnProperty.call(dict, lower)) return fmt(dict[lower]);
+  var n = lower.length, spans = new Array(n).fill(null), cov = new Array(n).fill(false);
+  rules.forEach(function(rule){
+    if(!rule.on) return;
+    var pat = rule.g.toLowerCase(), pl = pat.length; if(!pl) return;
+    var i = 0;
+    while(i <= n-pl){
+      if(lower.substr(i,pl)===pat){
+        var free = true; for(var k=i;k<i+pl;k++) if(cov[k]){free=false;break;}
+        if(free){ spans[i]={out:rule.p,len:pl}; for(var j=i;j<i+pl;j++) cov[j]=true; i+=pl; continue; }
+      }
+      i++;
+    }
+  });
+  var res = "", i2 = 0;
+  while(i2<n){
+    if(spans[i2]){ res+=spans[i2].out; i2+=spans[i2].len; }
+    else if(!cov[i2]){ res+=lower.charAt(i2); i2++; }
+    else i2++;
+  }
+  res = res.replace(/([bcdfghjklmnpqrstvwxyz])e$/i,"$1");
+  return fmt(res);
+}
+var TOKEN = /([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’-]*)/g;
+function tokens(text){ return text.split(TOKEN); } // impairs = mots
+function applyMap(text, rules, dict){
+  return tokens(text).map(function(t,i){ return i%2 ? transformWord(t.replace(/’/g,"'"),rules,dict) : t; }).join("");
+}
+
+/* ============ CORRECTEUR LOCAL : sons français → anglais ============ */
+function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/z/g,"s").replace(/k/g,"c").replace(/(.)\1+/g,"$1"); }
+function lev(a,b){
+  var m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  var p=[],c=[],i,j; for(j=0;j<=n;j++) p[j]=j;
+  for(i=1;i<=m;i++){ c[0]=i; for(j=1;j<=n;j++){ c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1)); } p=c.slice(); }
+  return p[n];
+}
+function buildReverse(dict){
+  var rev = {};
+  for(var en in dict){ var k=dict[en].toLowerCase(); (rev[k]=rev[k]||[]).push(en); }
+  return rev;
+}
+function reverseVariants(word, rules){
+  var act = rules.filter(function(r){return r.on && r.p;}), out = {};
+  (function gen(t, i){
+    out[t]=1; if(i>=act.length) return;
+    var r = act[i];
+    if(t.indexOf(r.p.toLowerCase())>-1) gen(t.split(r.p.toLowerCase()).join(r.g.toLowerCase()), i+1);
+    gen(t, i+1);
+  })(word, 0);
+  return Object.keys(out);
+}
+function correctWord(w, dict, rev, rules){
+  var low = w.toLowerCase().replace(/’/g,"'");
+  if(low.length<2) return {original:w,status:"ok",best:w,sugg:[]};
+  if(Object.prototype.hasOwnProperty.call(dict,low)) return {original:w,status:"ok",best:low,sugg:[]};        // déjà de l'anglais connu
+  if(rev[low]) return {original:w,status:"fixed",best:rev[low][0],sugg:rev[low].slice(0,4)};                  // son exact
+  var found = [];
+  reverseVariants(low, rules).forEach(function(v){
+    if(Object.prototype.hasOwnProperty.call(dict,v) && found.indexOf(v)<0) found.push(v);
+    if(rev[v]) rev[v].forEach(function(e){ if(found.indexOf(e)<0) found.push(e); });
+  });
+  if(found.length) return {original:w,status:"fixed",best:found[0],sugg:found.slice(0,4)};
+  // proximité phonétique : distance d'édition sur le son
+  var scored = [];
+  for(var en in dict){
+    var ph = norm(dict[en]), q = norm(low), d = lev(q, ph), lim = Math.max(1, Math.floor(Math.max(q.length,ph.length)/4));
+    if(d<=lim) scored.push({en:en,d:d});
+  }
+  scored.sort(function(a,b){return a.d-b.d || a.en.length-b.en.length;});
+  if(scored.length) return {original:w,status:"maybe",best:scored[0].en,sugg:scored.slice(0,4).map(function(s){return s.en;})};
+  return {original:w,status:"unknown",best:w,sugg:[]};
+}
+function correctText(text){
+  var dict = mergedDict(), rev = buildReverse(dict), items = [];
+  var parts = tokens(text).map(function(t,i){
+    if(i%2===0) return {t:t};
+    var r = correctWord(t, dict, rev, S.rules);
+    r.cap = /^[A-Z]/.test(t); items.push(r);
+    return {r:r};
+  });
+  return {parts:parts, items:items};
+}
+
+/* ============ VOIX ============ */
+function loadVoices(){
+  var all = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  S.voices = all;
+  function fill(id, pre, key){
+    var sel = $(id), list = all.filter(function(v){return v.lang.toLowerCase().indexOf(pre)===0;});
+    sel.innerHTML = list.length ? list.map(function(v,i){return '<option value="'+esc(v.name)+'">'+esc(v.name)+' ('+esc(v.lang)+')</option>';}).join("") : '<option value="">Aucune voix trouvée</option>';
+    if(S.prefs[key]) sel.value = S.prefs[key];
+  }
+  fill("vFr","fr","vFr"); fill("vEn","en","vEn");
+}
+function speak(text, lang, onend){
+  if(!window.speechSynthesis){ alert("La lecture vocale n'est pas disponible sur ce navigateur."); return; }
+  var u = new SpeechSynthesisUtterance(text), id = lang==="fr"?"vFr":"vEn", name = $(id).value;
+  var v = S.voices.filter(function(x){return x.name===name;})[0]; if(v) u.voice = v;
+  u.lang = lang==="fr" ? "fr-FR" : "en-GB"; u.rate = S.prefs.rate;
+  if(onend) u.onend = onend;
+  speechSynthesis.speak(u);
+}
+function stopSpeak(){ if(window.speechSynthesis) speechSynthesis.cancel(); }
+
+/* ============ AFFICHAGE ============ */
+function applyPrefs(){
+  var p = S.prefs, r = document.documentElement.style;
+  r.setProperty("--fs",p.fs+"px"); r.setProperty("--lh",p.lh); r.setProperty("--ls",p.ls+"em"); r.setProperty("--ws",p.ws+"em");
+  document.body.className = p.theme||"";
+  document.querySelectorAll(".read,textarea").forEach(function(e){ e.style.fontFamily = p.font; });
+  $("vFs").textContent=p.fs+" px"; $("vLh").textContent=p.lh; $("vLs").textContent=p.ls; $("vWs").textContent=p.ws; $("vRate").textContent=p.rate;
+}
+function renderOut(){
+  var txt = $("inp").value, dict = mergedDict(), show = $("showOrig").checked, html = "";
+  if(!txt.trim()){ $("out").innerHTML = '<span class="muted">Collez un texte anglais puis cliquez sur « Transformer ».</span>'; S.phon=""; return; }
+  var parts = tokens(txt), phonAll = [];
+  parts.forEach(function(t,i){
+    if(i%2===0){ html += esc(t).replace(/\n/g,"<br>"); phonAll.push(t); return; }
+    var ph = transformWord(t.replace(/’/g,"'"), S.rules, dict); phonAll.push(ph);
+    var w = '<span class="w" data-ph="'+esc(ph)+'" data-en="'+esc(t)+'">'+esc(ph)+'</span>';
+    html += show ? '<span class="pair"><small>'+esc(t)+'</small>'+w+'</span>' : w;
+  });
+  S.phon = phonAll.join("");
+  $("out").innerHTML = html;
+}
+function renderWriting(){
+  var box = $("wrOut"), c = S.corr;
+  if(!c){ box.innerHTML = '<div class="panel muted" style="min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center">Écrivez votre texte à gauche,<br>puis cliquez sur « Corriger mon texte ».</div>'; return; }
+  var fixed = c.parts.map(function(p){
+    if(p.t!==undefined) return esc(p.t).replace(/\n/g,"<br>");
+    var w = p.r.chosen!==undefined ? p.r.chosen : p.r.best;
+    if(w==="i") w = "I"; else if(p.r.cap && w) w = w.charAt(0).toUpperCase()+w.slice(1);
+    return p.r.status==="unknown" ? '<span class="bad">'+esc(w)+'</span>' : esc(w);
+  }).join("");
+  var nOk = c.items.filter(function(i){return i.status==="ok";}).length,
+      nFix = c.items.filter(function(i){return i.status==="fixed"||i.status==="maybe";}).length,
+      nUnk = c.items.filter(function(i){return i.status==="unknown";}).length;
+  var chips = c.items.map(function(it,idx){
+    if(it.status==="ok") return '<span class="chip ok">✔ '+esc(it.original)+'</span>';
+    if(it.status==="unknown") return '<span class="chip unk"><span class="bad">'+esc(it.original)+'</span> <i class="muted">mot non reconnu : ajoutez-le dans « Mes mots »</i></span>';
+    var cur = it.chosen!==undefined ? it.chosen : it.best;
+    var btns = it.sugg.map(function(s){ return '<button data-i="'+idx+'" data-s="'+esc(s)+'" class="'+(s===cur?"sel":"")+'">'+esc(s)+'</button>'; }).join(" ");
+    return '<span class="chip"><span class="bad">'+esc(it.original)+'</span> → '+btns+(it.status==="maybe"?' <i class="muted">(à vérifier)</i>':"")+'</span>';
+  }).join("");
+  box.innerHTML =
+    '<div class="panel"><label class="lbl">Texte anglais corrigé</label><p class="read" id="wrFixed">'+fixed+'</p>'+
+    '<div class="row" style="margin-top:8px"><button class="b s sm" id="bWrPhon">Voir en phonétique</button><button class="b s sm" id="bWrListen">Écouter</button></div>'+
+    '<p class="read hide" id="wrPhon" style="margin-top:10px"></p></div>'+
+    '<div class="panel"><label class="lbl">Détail : '+nFix+' corrigé(s) · '+nOk+' correct(s) · '+nUnk+' non reconnu(s)</label>'+chips+
+    '<p class="muted" style="margin-top:6px">Quand plusieurs mots sont proposés, cliquez sur le bon.</p></div>';
+  document.querySelectorAll("#wrOut .read").forEach(function(e){ e.style.fontFamily=S.prefs.font; });
+  $("bWrPhon").onclick = function(){ var el=$("wrPhon"); el.textContent = applyMap($("wrFixed").innerText, S.rules, mergedDict()); el.classList.toggle("hide"); };
+  $("bWrListen").onclick = function(){ stopSpeak(); speak($("wrFixed").innerText,"en"); };
+  box.querySelectorAll(".chip button").forEach(function(b){
+    b.onclick = function(){ c.items[+b.dataset.i].chosen = b.dataset.s; renderWriting(); };
+  });
+}
+
+/* ---- Bibliothèque ---- */
+function renderPacks(){
+  var h = '<div class="panel"><h2>Dictionnaires métier</h2><p class="muted">Cochez les dictionnaires utiles à votre activité. Ils s\'appliquent au transformateur et au correcteur. Ce sont des bases de départ : vous pouvez les compléter dans « Mes mots ».</p>';
+  PACKS.forEach(function(p){
+    var n = Object.keys(p.words).length;
+    h += '<div class="pack"><input type="checkbox" data-pack="'+p.id+'" '+(S.packsOn[p.id]?"checked":"")+'/>'+
+      '<div style="flex:1"><b>'+esc(p.name)+'</b><span class="tag">'+n+' mots</span><div class="muted">'+esc(p.desc)+'</div>'+
+      '<details><summary class="muted" style="cursor:pointer;margin-top:4px">Voir les mots</summary><table><tr><th>Anglais</th><th>Sons français</th></tr>'+
+      Object.keys(p.words).sort().map(function(w){return '<tr><td>'+esc(w)+'</td><td>'+esc(p.words[w])+'</td></tr>';}).join("")+'</table></details></div></div>';
+  });
+  h += '</div>';
+  $("lib-packs").innerHTML = h;
+  $("lib-packs").querySelectorAll("input[data-pack]").forEach(function(c){
+    c.onchange = function(){ S.packsOn[c.dataset.pack]=c.checked; save("dslp_packs",S.packsOn); };
+  });
+}
+function renderMine(){
+  var keys = Object.keys(S.mine).sort();
+  var h = '<div class="panel"><h2>Mes mots</h2><p class="muted">Ajoutez le vocabulaire de votre entreprise (produits, noms de services, jargon). Vos mots passent avant tous les dictionnaires.</p>'+
+    '<div class="row" style="margin-top:10px"><input type="text" id="nwEn" placeholder="Mot anglais (ex : warehouse)" style="flex:1;min-width:150px"/>'+
+    '<input type="text" id="nwFr" placeholder="Sons français (ex : ouèrhaous)" style="flex:1;min-width:150px"/><button class="b" id="bAddW">Ajouter</button></div>'+
+    '<p class="muted" style="margin-top:8px">'+keys.length+' mot(s) personnel(s), mémorisés uniquement sur cet appareil.</p>';
+  if(keys.length) h += '<table style="margin-top:8px"><tr><th>Anglais</th><th>Sons français</th><th></th></tr>'+keys.map(function(k){return '<tr><td>'+esc(k)+'</td><td>'+esc(S.mine[k])+'</td><td><button class="b s sm" data-del="'+esc(k)+'">Supprimer</button></td></tr>';}).join("")+'</table>';
+  h += '</div>';
+  $("lib-mine").innerHTML = h;
+  $("bAddW").onclick = function(){
+    var en=$("nwEn").value.trim().toLowerCase(), fr=$("nwFr").value.trim();
+    if(!en||!fr) return; S.mine[en]=fr; save("dslp_mine",S.mine); renderMine();
+  };
+  $("lib-mine").querySelectorAll("[data-del]").forEach(function(b){ b.onclick=function(){ delete S.mine[b.dataset.del]; save("dslp_mine",S.mine); renderMine(); }; });
+}
+function renderRules(){
+  var cats = []; S.rules.forEach(function(r){ if(cats.indexOf(r.cat)<0) cats.push(r.cat); });
+  var h = '<div class="panel"><h2>Règles phonétiques</h2><p class="muted">Activez, modifiez ou ajoutez des règles selon votre profil. Les règles s\'appliquent dans l\'ordre de la liste ; les mots des dictionnaires passent toujours en premier.</p>'+
+    '<div class="row" style="margin:10px 0"><input type="text" id="nrG" placeholder="Lettres (ex : tion)" style="width:150px"/><input type="text" id="nrP" placeholder="Son français (ex : chioun)" style="width:170px"/><input type="text" id="nrE" placeholder="Exemple" style="flex:1;min-width:120px"/><button class="b" id="bAddR">Ajouter</button></div>';
+  cats.forEach(function(c){
+    h += '<h3 style="margin-top:12px">'+esc(c)+'</h3><table><tr><th>Actif</th><th>Lettres</th><th>Son</th><th>Exemple</th><th></th></tr>'+
+    S.rules.filter(function(r){return r.cat===c;}).map(function(r){
+      return '<tr><td><input type="checkbox" data-rt="'+r.id+'" '+(r.on?"checked":"")+'/></td><td><b>'+esc(r.g)+'</b></td>'+
+        '<td><input type="text" data-rp="'+r.id+'" value="'+esc(r.p)+'" style="width:90px;padding:4px 6px"/></td><td class="muted">'+esc(r.ex)+'</td>'+
+        '<td><button class="b s sm" data-rd="'+r.id+'">Supprimer</button></td></tr>';
+    }).join("")+'</table>';
+  });
+  h += '<div class="row" style="margin-top:14px"><button class="b s sm" id="bResetR">Rétablir les règles par défaut</button></div></div>';
+  $("lib-rules").innerHTML = h;
+  var L = $("lib-rules");
+  L.querySelectorAll("[data-rt]").forEach(function(c){ c.onchange=function(){ S.rules.forEach(function(r){ if(r.id===c.dataset.rt) r.on=c.checked; }); save("dslp_rules",S.rules); }; });
+  L.querySelectorAll("[data-rp]").forEach(function(i){ i.onchange=function(){ S.rules.forEach(function(r){ if(r.id===i.dataset.rp) r.p=i.value; }); save("dslp_rules",S.rules); }; });
+  L.querySelectorAll("[data-rd]").forEach(function(b){ b.onclick=function(){ S.rules=S.rules.filter(function(r){return r.id!==b.dataset.rd;}); save("dslp_rules",S.rules); renderRules(); }; });
+  $("bAddR").onclick=function(){
+    var g=$("nrG").value.trim(); if(!g) return;
+    S.rules.push({id:"c"+Date.now(),g:g,p:$("nrP").value.trim(),ex:$("nrE").value.trim(),cat:"Personnalisé",on:true}); save("dslp_rules",S.rules); renderRules();
+  };
+  $("bResetR").onclick=function(){ if(confirm("Rétablir les règles par défaut ?")){ S.rules=JSON.parse(JSON.stringify(DEFAULT_RULES)); save("dslp_rules",S.rules); renderRules(); } };
+}
+function download(name, text, type){
+  var a = document.createElement("a"), b = new Blob([text],{type:type});
+  a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
+}
+function renderShare(){
+  $("lib-share").innerHTML =
+   '<div class="panel"><h2>Exporter / Importer</h2>'+
+   '<p class="muted">Partagez vos mots et vos règles entre collègues ou entre appareils, sans serveur : exportez un fichier, envoyez-le, puis importez-le sur l\'autre poste.</p>'+
+   '<div class="row" style="margin-top:12px"><button class="b" id="bExp">Exporter mon dictionnaire (fichier)</button></div>'+
+   '<div style="margin-top:16px"><label class="lbl">Importer un fichier</label><input type="file" id="fImp" accept=".json,.csv,.txt"/>'+
+   '<p class="muted" style="margin-top:6px">Formats acceptés : fichier exporté par DysLing Pro (.json), ou liste simple « mot;sons » (une ligne par mot, .csv ou .txt).</p><p id="impMsg" style="margin-top:8px;font-size:13px"></p></div></div>';
+  $("bExp").onclick = function(){
+    download("DysLing Pro dictionnaire.json", JSON.stringify({app:"DysLing Pro",version:1,mine:S.mine,rules:S.rules,packs:S.packsOn},null,2), "application/json");
+  };
+  $("fImp").onchange = function(e){
+    var f = e.target.files[0]; if(!f) return; var rd = new FileReader();
+    rd.onload = function(){
+      var txt = String(rd.result), n = 0, msg = $("impMsg");
+      try{
+        if(/^\s*\{/.test(txt)){
+          var d = JSON.parse(txt);
+          if(d.mine){ for(var k in d.mine){ if(typeof d.mine[k]==="string"){ S.mine[k.toLowerCase()] = d.mine[k]; n++; } } }
+          if(Array.isArray(d.rules)) S.rules = d.rules.filter(function(r){return r && typeof r.g==="string" && typeof r.p==="string";}).map(function(r){return {id:String(r.id||("i"+Math.random())),g:r.g,p:r.p,ex:String(r.ex||""),cat:String(r.cat||"Personnalisé"),on:r.on!==false};});
+          if(d.packs && typeof d.packs==="object"){ PACKS.forEach(function(p){ if(typeof d.packs[p.id]==="boolean") S.packsOn[p.id]=d.packs[p.id]; }); }
+        } else {
+          txt.split(/\r?\n/).forEach(function(line){
+            var m = line.split(/[;\t,]/); if(m.length>=2 && m[0].trim() && m[1].trim()){ S.mine[m[0].trim().toLowerCase()] = m[1].trim(); n++; }
+          });
+        }
+        save("dslp_mine",S.mine); save("dslp_rules",S.rules); save("dslp_packs",S.packsOn);
+        msg.style.color="#2E7D52"; msg.textContent = "Importation réussie ("+n+" mot(s) ajouté(s) ou mis à jour).";
+        renderPacks(); renderMine(); renderRules();
+      }catch(err){ msg.style.color="#C0392B"; msg.textContent = "Fichier non reconnu."; }
+    };
+    rd.readAsText(f);
+  };
+}
+function showLib(k){
+  S.lib = k;
+  ["packs","mine","rules","share"].forEach(function(x){ $("lib-"+x).classList.toggle("hide", x!==k); });
+  document.querySelectorAll("[data-lib]").forEach(function(b){ b.classList.toggle("s", b.dataset.lib!==k); });
+}
+
+/* ============ NAVIGATION ============ */
+var TABS = [["transform","Transformer"],["writing","Atelier d'écriture"],["library","Bibliothèque"],["settings","Réglages"],["privacy","Confidentialité"]];
+function showTab(k){
+  S.tab = k;
+  TABS.forEach(function(t){ $("t-"+t[0]).classList.toggle("hide", t[0]!==k); });
+  $("nav").querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.t===k); });
+}
+
+/* ============ DÉMARRAGE ============ */
+function init(){
+  $("nav").innerHTML = TABS.map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+'</button>';}).join("");
+  $("nav").querySelectorAll("button").forEach(function(b){ b.onclick=function(){ showTab(b.dataset.t); }; });
+  document.querySelectorAll("[data-lib]").forEach(function(b){ b.onclick=function(){ showLib(b.dataset.lib); }; });
+
+  $("inp").value = SAMPLE;
+  $("bTransform").onclick = renderOut;
+  $("bSample").onclick = function(){ $("inp").value = SAMPLE; renderOut(); };
+  $("bClear").onclick = function(){ $("inp").value=""; renderOut(); };
+  $("showOrig").onchange = renderOut;
+  $("out").onclick = function(e){ var w = e.target.closest(".w"); if(w){ stopSpeak(); speak(w.dataset.en,"en"); } };
+  $("bReadPhon").onclick = function(){ stopSpeak(); if(S.phon) speak(S.phon,"fr"); };
+  $("bReadEn").onclick = function(){ stopSpeak(); var t=$("inp").value; if(t.trim()) speak(t,"en"); };
+  $("bStop").onclick = stopSpeak;
+
+  $("bCorrect").onclick = function(){ S.corr = $("wr").value.trim() ? correctText($("wr").value) : null; renderWriting(); };
+  $("bWrClear").onclick = function(){ $("wr").value=""; S.corr=null; renderWriting(); };
+
+  var P = S.prefs;
+  [["fs","fs",parseFloat],["lh","lh",parseFloat],["ls","ls",parseFloat],["ws","ws",parseFloat],["rate","rate",parseFloat]].forEach(function(a){
+    var el = $(a[0]); el.value = P[a[1]]; el.oninput = function(){ P[a[1]]=a[2](el.value); save("dslp_prefs",P); applyPrefs(); };
+  });
+  $("font").value = P.font; $("font").onchange = function(){ P.font=$("font").value; save("dslp_prefs",P); applyPrefs(); };
+  $("theme").value = P.theme; $("theme").onchange = function(){ P.theme=$("theme").value; save("dslp_prefs",P); applyPrefs(); };
+  $("vFr").onchange = function(){ P.vFr=$("vFr").value; save("dslp_prefs",P); };
+  $("vEn").onchange = function(){ P.vEn=$("vEn").value; save("dslp_prefs",P); };
+  $("bWipe").onclick = function(){
+    if(confirm("Effacer vos réglages, vos mots personnels et le choix des dictionnaires sur cet appareil ?")){
+      ["dslp_rules","dslp_packs","dslp_mine","dslp_prefs"].forEach(function(k){ try{localStorage.removeItem(k);}catch(e){} }); location.reload();
+    }
+  };
+
+  loadVoices(); if(window.speechSynthesis) speechSynthesis.onvoiceschanged = loadVoices;
+  renderPacks(); renderMine(); renderRules(); renderShare(); showLib("packs");
+  applyPrefs(); renderOut(); renderWriting(); showTab("transform");
+}
+init();
+if("serviceWorker" in navigator && /^https?:/.test(location.protocol)){ navigator.serviceWorker.register("sw-pro.js").catch(function(){}); }
+</script>
+</body>
+</html>

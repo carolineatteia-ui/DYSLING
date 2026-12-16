@@ -1,0 +1,25 @@
+{
+  "name": "DysLing Pro — L'anglais professionnel en sons français",
+  "short_name": "DysLing Pro",
+  "description": "Aide à la lecture et à l'écriture de l'anglais pour adultes dyslexiques",
+  "start_url": "./dysling-pro.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F9",
+  "theme_color": "#1B2A4A",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
